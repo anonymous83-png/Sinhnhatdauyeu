@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bức thư gửi bạn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0f0f0f; /* Nền đen */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Khung chứa phong bì */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: #2b2b2b; /* Màu phong bì */
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Nắp phong bì (Phần gập xuống) */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 4;
+            border-top: 130px solid #3a3a3a; /* Màu nắp phong bì */
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s ease 0.5s, z-index 0.2s ease 0.5s;
+        }
+
+        /* Các nếp gấp bên ngoài phong bì */
+        .envelope::after {
+            content: '';
+            position: absolute;
+            z-index: 3;
+            width: 0;
+            height: 0;
+            border-top: 110px solid transparent;
+            border-right: 160px solid #232323;
+            border-bottom: 110px solid #232323;
+            border-left: 160px solid #232323;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        /* Nội dung lá thư nằm bên trong */
+        .letter {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            width: 280px;
+            height: 200px;
+            background: #fff8eb; /* Màu giấy thư */
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            transition: transform 0.6s ease;
+            z-index: 2;
+            overflow-y: auto;
+            color: #222;
+        }
+
+        .letter h2 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .letter p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        /* Dòng chữ gợi ý bấm vào */
+        .click-hint {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: #888;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: opacity 0.3s ease;
+        }
+
+        /* --- TRẠNG THÁI MỞ THƯ (KHI NHẤP VÀO) --- */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1; /* Đưa nắp phong bì ra đằng sau thư */
+            transition: transform 0.5s ease, z-index 0.2s ease 0.5s;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-130px); /* Đẩy lá thư nhô lên */
+            height: 300px; /* Bày rộng lá thư ra */
+            z-index: 5;
+            transition: transform 0.6s ease 0.5s, height 0.4s ease 1s;
+        }
+
+        .envelope-wrapper.open .click-hint {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+            <div class="letter">
+                <h2>Chào bạn,</h2>
+                <p>
+Đây là nội dung bức thư của bạn!
+
+Bạn có thể thay đổi từng câu chữ tại đây theo ý muốn. Khi bấm vào phong bì, thư sẽ đẩy lên cho người xem đọc.
+                </p>
+            </div>
+        </div>
+        <div class="click-hint">Chạm/Nhấp vào để mở thư</div>
+    </div>
+
+    <script>
+        const wrapper = document.getElementById('envelopeWrapper');
+        wrapper.addEventListener('click', () => {
+            wrapper.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
